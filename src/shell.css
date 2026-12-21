@@ -1,0 +1,268 @@
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+:root {
+  --paper: #fff;
+  --ink: #172136;
+  --muted: #526179;
+  --line: #dce3ef;
+  --blue: #244fe5;
+  --wash: #edf3ff;
+  --panel: #f8fafe;
+  --green: #007965;
+  --head: 80px;
+  --side: clamp(300px, 25.28vw, 364px);
+  font:
+    16px 'Inter Variable',
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #10192b;
+  --ink: #eef4ff;
+  --muted: #b4c4dc;
+  --line: #33435c;
+  --blue: #92b4ff;
+  --wash: #203458;
+  --panel: #152136;
+  --green: #84e5cc;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input,
+a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+}
+button,
+a {
+  cursor: pointer;
+}
+button:hover,
+a:hover {
+  color: var(--blue);
+}
+input::placeholder {
+  color: var(--muted);
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.top,
+.brand,
+.top nav,
+.top nav a,
+.lookup,
+.primary,
+.mode,
+.menu {
+  display: flex;
+  align-items: center;
+}
+.top {
+  height: var(--head);
+  padding: 0 clamp(24px, 5.56vw, 80px);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  gap: 10px;
+  width: calc(var(--side) - clamp(24px, 5.56vw, 80px));
+}
+.top nav {
+  height: 100%;
+  gap: 36px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.top nav a {
+  height: 100%;
+  border-bottom: 3px solid transparent;
+}
+.top [aria-current] {
+  color: var(--blue);
+  border-color: currentColor;
+}
+.lookup {
+  position: relative;
+  gap: 10px;
+  margin-left: auto;
+  width: 256px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 0 12px;
+}
+.lookup button {
+  position: absolute;
+  inset: 0;
+  text-align: left;
+  padding-left: 40px;
+}
+.lookup input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+}
+.lookup:focus-within {
+  border-color: var(--blue);
+}
+kbd {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+  pointer-events: none;
+}
+.mode {
+  margin-left: 26px;
+}
+.menu {
+  display: none;
+}
+.primary {
+  justify-content: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 0 20px;
+  background: #244fe5;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 9px;
+}
+.primary:hover,
+a:hover .primary {
+  background: #193fc4;
+  color: white;
+}
+h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: none;
+  background: var(--wash);
+  border-radius: 6px;
+  overflow: hidden;
+  appearance: none;
+}
+progress::-webkit-progress-bar {
+  background: var(--wash);
+}
+progress::-webkit-progress-value {
+  background: var(--blue);
+  border-radius: 6px;
+}
+progress::-moz-progress-bar {
+  background: var(--blue);
+}
+@media (max-width: 960px) {
+  .menu {
+    display: flex;
+    margin-right: 12px;
+  }
+  .brand {
+    width: auto;
+    margin-right: 20px;
+    font-size: 19px;
+  }
+  .top nav {
+    gap: 16px;
+  }
+  .lookup {
+    width: 190px;
+  }
+  .mode {
+    margin-left: 14px;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --head: 106px;
+  }
+  .top {
+    padding: 0 16px;
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 4px;
+  }
+  .top nav {
+    order: 4;
+    width: 100%;
+    height: 40px;
+    justify-content: space-around;
+  }
+  .lookup {
+    width: 34px;
+    border: 0;
+    padding: 0;
+    justify-content: center;
+  }
+  .lookup span,
+  kbd {
+    display: none;
+  }
+  .lookup:has(input) {
+    width: 38px;
+  }
+  .lookup input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .lookup:has(input:focus),
+  .lookup:has(input:not(:placeholder-shown)) {
+    position: absolute;
+    left: 12px;
+    top: 9px;
+    width: calc(100% - 64px);
+    background: var(--paper);
+    padding: 8px;
+    border: 1px solid var(--line);
+  }
+  .lookup input:focus,
+  .lookup input:not(:placeholder-shown) {
+    position: static;
+    opacity: 1;
+    cursor: text;
+  }
+  .mode {
+    margin-left: auto;
+  }
+  .lookup + .mode {
+    margin-left: 10px;
+  }
+  .brand {
+    margin-right: auto;
+  }
+}
