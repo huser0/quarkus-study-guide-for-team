@@ -1,6 +1,9 @@
 {
-  "rewrites": [
-    { "source": "/quarkus-guide/:path*", "destination": "/:path*" },
-    { "source": "/(.*)", "destination": "/" }
+  "redirects": [
+    {
+      "destination": "https://hugosergio.com.br/guides/#/quarkus",
+      "source": "/(.*)",
+      "permanent": true
+    }
   ]
 }
